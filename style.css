@@ -1,0 +1,588 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;     
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    /* color: #0a704b;
+    background: #d7fec8; */
+    background: #0a704b; 
+    color: #d7fec8;       
+}
+
+/* Custom Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Animation Classes */
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+}
+
+.animate-slide-up {
+    animation: slideUp 1s ease-out;
+}
+
+.animation-delay-200 {
+    animation-delay: 0.2s;
+    animation-fill-mode: both;
+}
+
+.animation-delay-300 {
+    animation-delay: 0.3s;
+    animation-fill-mode: both;
+}
+
+.animation-delay-400 {
+    animation-delay: 0.4s;
+    animation-fill-mode: both;
+}
+
+.animation-delay-600 {
+    animation-delay: 0.6s;
+    animation-fill-mode: both;
+}
+
+.animation-delay-800 {
+    animation-delay: 0.8s;
+    animation-fill-mode: both;
+}
+
+/* Scroll-triggered animations */
+.animate-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.animate-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Navigation Styles */
+.nav-link {
+    position: relative;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #0a704b;
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero-content h1 {
+    background: linear-gradient(135deg, #24fcad, #02ae6f80);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.floating-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.floating-shapes::before,
+.floating-shapes::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    animation: float 6s ease-in-out infinite;
+}
+
+.floating-shapes::before {
+    width: 200px;
+    height: 200px;
+    background: linear-gradient(135deg, #0a704b20, #0a704b10);
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-shapes::after {
+    width: 150px;
+    height: 150px;
+    background: linear-gradient(135deg, #0a704b15, #0a704b05);
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 3s;
+}
+
+
+/* Buttons */
+.glass-button {
+    background: rgba(255, 255, 255, 0.2);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(10, 112, 75, 0.2);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-button:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: rgba(10, 112, 75, 0.4);
+    box-shadow: 0 10px 30px rgba(10, 112, 75, 0.1);
+}
+
+.solid-button {
+    background: linear-gradient(135deg, #0a704b, #0a704b);
+    box-shadow: 0 4px 15px rgba(10, 112, 75, 0.3);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.solid-button:hover {
+    box-shadow: 0 8px 25px rgba(10, 112, 75, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Cards */
+.profile-card,
+.education-card,
+.experience-card {
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(10, 112, 75, 0.1);
+    transition: all 0.3s ease;
+}
+
+.profile-card:hover,
+.education-card:hover,
+.experience-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(10, 112, 75, 0.1);
+    border-color: rgba(10, 112, 75, 0.2);
+}
+
+/* Social Links */
+.social-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background: rgba(10, 112, 75, 0.1);
+    color: #0a704b;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-link:hover {
+    background: #0a704b;
+    color: #d7fec8;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(10, 112, 75, 0.3);
+}
+
+/* Project Cards */
+.project-card {
+    background: rgba(255, 255, 255, 0.4);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(10, 112, 75, 0.1);
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) rotate(1deg);
+    box-shadow: 0 25px 50px rgba(10, 112, 75, 0.15);
+    border-color: rgba(10, 112, 75, 0.3);
+}
+
+.project-image {
+    height: 200px;
+    background: linear-gradient(135deg, rgba(10, 112, 75, 0.1), rgba(10, 112, 75, 0.05));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover .project-image {
+    background: linear-gradient(135deg, rgba(10, 112, 75, 0.15), rgba(10, 112, 75, 0.08));
+}
+
+.project-card:hover .project-image i {
+    transform: scale(1.2);
+    color: #0a704b !important;
+}
+
+.project-content {
+    background: rgba(255, 255, 255, 0.6);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(20px);
+}
+
+.tech-tag {
+    display: inline-block;
+    background: rgba(10, 112, 75, 0.1);
+    color: #0a704b;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    border: 1px solid rgba(10, 112, 75, 0.2);
+    transition: all 0.3s ease;
+}
+
+.tech-tag:hover {
+    background: rgba(10, 112, 75, 0.2);
+    transform: translateY(-2px);
+}
+
+.project-link {
+    color: #0a704b;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 20px;
+    background: rgba(10, 112, 75, 0.1);
+    display: inline-block;
+}
+
+.project-link:hover {
+    background: rgba(10, 112, 75, 0.2);
+    transform: translateY(-2px);
+}
+
+/* Skills Section */
+.skill-category {
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(10, 112, 75, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+}
+
+.skill-category:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(10, 112, 75, 0.1);
+    border-color: rgba(10, 112, 75, 0.2);
+}
+
+.skill-item {
+    background: rgba(10, 112, 75, 0.1);
+    color: #0a704b;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.skill-item:hover {
+    background: rgba(10, 112, 75, 0.2);
+    transform: translateX(5px);
+    border-color: rgba(10, 112, 75, 0.3);
+}
+
+.skill-item.learning {
+    background: rgba(10, 112, 75, 0.05);
+    color: rgba(10, 112, 75, 0.7);
+    font-style: italic;
+}
+
+/* Contact Section */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(10, 112, 75, 0.1);
+    border-radius: 16px;
+    transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 8px 25px rgba(10, 112, 75, 0.1);
+    border-color: rgba(10, 112, 75, 0.2);
+}
+
+.contact-item i {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 112, 75, 0.1);
+    border-radius: 50%;
+    font-size: 1.25rem;
+}
+
+.contact-form {
+    background: rgba(255, 255, 255, 0.3);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(10, 112, 75, 0.1);
+    border-radius: 24px;
+    padding: 2rem;
+}
+
+.form-input {
+    font-family: 'Inter', sans-serif;
+    color: #0a704b;
+    transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+    color: rgba(10, 112, 75, 0.5);
+}
+
+.form-input:focus {
+    transform: translateY(-2px);
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+    animation: pulse 2s infinite;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 3rem;
+    }
+    
+    .project-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    .floating-shapes::before,
+    .floating-shapes::after {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(10, 112, 75, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(10, 112, 75, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(10, 112, 75, 0.7);
+}
+
+/* Loading Animation */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.loading {
+    background: linear-gradient(90deg, 
+        rgba(10, 112, 75, 0.1) 25%, 
+        rgba(10, 112, 75, 0.2) 50%, 
+        rgba(10, 112, 75, 0.1) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+}
+
+/* Gradient Text Effects */
+.gradient-text {
+    background: linear-gradient(135deg, #0a704b, rgba(10, 112, 75, 0.7));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Mobile Menu Animation */
+#mobile-menu.active {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Additional Hover Effects */
+.hover-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(10, 112, 75, 0.15);
+}
+
+/* Glassmorphism Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.25);
+    -webkit-backdrop-filter: blur(15px);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Smooth Transitions */
+* {
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer {
+    background: #0a704b; 
+    color: #d7fec8;       
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #d7fec8;
+    font-weight: 500;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.footer-link::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #d7fec8;
+    transition: width 0.3s ease;
+}
+
+.footer-link:hover::after {
+    width: 100%;
+}
+
+.footer-link:hover {
+    color: #ffffff;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.footer p {
+    color: #d7fec8/70;
+}
+
+/* Optional: subtle bubble animation background */
+.footer::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(215,254,200,0.1) 10%, transparent 10.01%);
+    background-size: 10% 10%;
+    top: -50%;
+    left: -50%;
+    animation: bubble-move 20s linear infinite;
+    z-index: 0;
+}
+
+@keyframes bubble-move {
+    0% { transform: translate(0,0) rotate(0deg); }
+    100% { transform: translate(50%,50%) rotate(360deg); }
+}
+
+.footer > * { position: relative; z-index: 1; } /* Ensure content is above animated background */

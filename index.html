@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gul Snobar - Frontend Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0a704b',
+                        background: '#d7fec8'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-background font-['Inter'] overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-md border-b border-primary/10">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-4xl font-bold text-primary animate-fade-in">
+                    Snobar
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="nav-link text-primary hover:text-primary/80 transition-colors">Home</a>
+                    <a href="#about" class="nav-link text-primary hover:text-primary/80 transition-colors">About</a>
+                    <a href="#projects" class="nav-link text-primary hover:text-primary/80 transition-colors">Projects</a>
+                    <a href="#skills" class="nav-link text-primary hover:text-primary/80 transition-colors">Skills</a>
+                    <a href="#contact" class="nav-link text-primary hover:text-primary/80 transition-colors">Contact</a>
+                </div>
+                <button title="btn" class="md:hidden text-primary" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden fixed top-full left-0 w-full bg-background/95 backdrop-blur-md border-b border-primary/10 transform -translate-y-full opacity-0 transition-all duration-300" id="mobile-menu">
+            <div class="px-6 py-4 space-y-4">
+                <a href="#home" class="block text-primary hover:text-primary/80 transition-colors">Home</a>
+                <a href="#about" class="block text-primary hover:text-primary/80 transition-colors">About</a>
+                <a href="#projects" class="block text-primary hover:text-primary/80 transition-colors">Projects</a>
+                <a href="#skills" class="block text-primary hover:text-primary/80 transition-colors">Skills</a>
+                <a href="#contact" class="block text-primary hover:text-primary/80 transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+       <!-- <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="floating-shapes"></div>
+        </div> 
+</div>  
+
+
+        <div class="text-center z-10 max-w-4xl mx-auto px-6">
+            <div class="hero-content">
+                <h1 class="text-6xl md:text-8xl font-bold text-primary mb-6 animate-slide-up">
+                    Frontend
+                    <span class="block text-primary/70">Developer</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-primary/80 mb-8 animate-slide-up animation-delay-200">
+                    Crafting beautiful, interactive web experiences with clean, scalable code
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up animation-delay-400">
+                    <button class="glass-button px-8 py-4 text-primary font-semibold rounded-full hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-eye mr-2"></i>
+                        View My Work
+                    </button>
+                    <button class="solid-button px-8 py-4 bg-primary text-background font-semibold rounded-full hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-download mr-2"></i>
+                        Download CV
+                    </button>
+                </div>
+            </div>
+        </div>
+      
+    </section>    -->
+
+
+
+    <!-- Hero Section -->
+<section id="home" 
+    class="relative min-h-screen flex items-center justify-center overflow-hidden 
+           bg-[url('https://images.unsplash.com/photo-1751716534728-23feb4156b08?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDIxM3xDRHd1d1hKQWJFd3x8ZW58MHx8fHx8')] bg-cover bg-center">
+
+    <!-- Gradient overlay -->
+    <div class="absolute inset-0 bg-gradient-to-br from-[#0a704b]/70 to-black/60"></div>
+
+    <!-- Floating Shapes -->
+    <div class="absolute inset-0 opacity-20">
+        <div class="floating-shapes"></div>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="text-center z-10 max-w-4xl mx-auto px-6">
+        <div class="hero-content">
+            <h1 class="text-6xl md:text-8xl font-bold text-primary mb-6 animate-slide-up">
+                Frontend
+                <span class="block text-primary/70">Developer</span>
+            </h1>
+            <!-- <p class="text-xl md:text-2xl text-primary/80 mb-8 animate-slide-up animation-delay-200">
+                Crafting beautiful, interactive web experiences with clean, scalable code
+            </p> -->
+            <p class="text-xl md:text-2xl text-[#d7fec8] mb-8 animate-slide-up animation-delay-200">
+                 Turning ideas into elegant, responsive designs that delight users. <br>
+    Crafting beautiful, interactive web experiences with clean, scalable code.
+</p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up animation-delay-400">
+                <button class="glass-button px-8 py-4 bg-[#d7fec8] text-primary font-semibold rounded-full hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-eye mr-2"></i>
+                    View My Work
+                </button>
+                <button class="solid-button px-8 py-4 bg-primary text-background font-semibold rounded-full hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-download mr-2"></i>
+                    Download CV
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+     
+
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-primary mb-4 animate-on-scroll">About Me</h2>
+                <div class="w-24 h-1 bg-primary mx-auto animate-on-scroll animation-delay-200"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-on-scroll">
+                    <div class="profile-card p-8 rounded-3xl backdrop-blur-sm border border-primary/10">
+                        <h3 class="text-2xl font-bold text-primary mb-4">Hi, I'm Gul Snobar</h3>
+                        <p class="text-primary/80 mb-6 leading-relaxed">
+                            I’m a passionate Frontend Developer with hands-on experience building responsive, user-friendly websites using HTML5, CSS3, JavaScript, React.js, and Material UI. <br> <br> During my Web Development Bootcamp at the Institute of Emerging Careers, I worked on real-world projects that strengthened my ability to merge design and functionality for smooth user experiences. <br> <br> I enjoy transforming Figma designs into pixel-perfect, production-ready interfaces and have recently expanded my skills with Next.js and Redux Toolkit for state management. 
+                        </p>
+                        <p class="text-primary/80 mb-6 leading-relaxed">
+                            I’m confident in version control using Git & GitHub and always write clean, maintainable code. Currently, I’m exploring backend fundamentals with Node.js, Express.js, and MongoDB to better understand full-stack development workflows. <br> <br> My goal is to keep learning, take on challenging projects, and create impactful digital solutions that balance creativity and performance.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="mailto:gullsnobar07@gemail.com" class="social-link">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <a href="https://linkedin.com/in/gullsanobar" class="social-link">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="https://github.com/gullsnobar" class="social-link">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll animation-delay-300">
+                    <div class="space-y-6">
+                        <div class="education-card p-6 rounded-2xl backdrop-blur-sm border border-primary/10">
+                            <h4 class="text-xl font-semibold text-primary mb-2">Education</h4>
+                            <div class="space-y-3">
+                                <div>
+                                    <h5 class="font-semibold text-primary">BS in Computer Science</h5>
+                                    <p class="text-primary/70">University of Education, Lahore (2022-2026)</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-primary">Frontend Web Development Bootcamp</h5>
+                                    <p class="text-primary/70">Institute of Emerging Careers (Feb-Jul 2025)</p>
+                                </div>
+                                <div>
+                                    <h5 class="font-semibold text-primary">Generative AI Bootcamp</h5>
+                                    <p class="text-primary/70">iCodeGuru + ULEFUSA (Apr-May 2025)</p>
+                                </div>
+
+                                <div>
+                                    <h5 class="font-semibold text-primary">Digital Marketing</h5>
+                                    <p class="text-primary/70">Institute of Emerging Careers (Aug-Dec 2024)</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                       <div class="experience-card p-6 rounded-2xl backdrop-blur-sm border border-primary/10">
+    <h4 class="text-xl font-semibold text-primary mb-2">Experience</h4>
+
+    <!-- Arch Technologies -->
+    <div class="mb-4">
+        <h5 class="font-semibold text-primary">Frontend Development Intern</h5>
+        <p class="text-primary/70 mb-2">Arch Technologies | Remote (Jun-Jul 2025)</p>
+        <ul class="text-primary/70 space-y-1">
+            <li>• Built portfolio and music player using React and Tailwind</li>
+            <li>• Implemented smooth transitions and dark mode support</li>
+        </ul>
+    </div>
+
+    <!-- Elevvo Pathways -->
+    <div class="mb-4">
+        <h5 class="font-semibold text-primary">Front-End Web Development Intern</h5>
+        <p class="text-primary/70 mb-2">Elevvo Pathways | Remote (Aug-Sep 2025)</p>
+        <ul class="text-primary/70 space-y-1">
+           <li>• Worked on front-end projects using HTML, CSS, and JavaScript</li>
+            <li>• Completed self-paced modules and earned a certificate</li>
+            
+        </ul>
+    </div>
+
+    <!-- Dev Weekends -->
+    <div class="mb-4">
+        <h5 class="font-semibold text-primary">MERN Stack Developer Intern</h5>
+        <p class="text-primary/70 mb-2">Dev Weekends | Remote (Jun-2025)</p>
+        <ul class="text-primary/70 space-y-1">
+           <li>• Built full stack projects using React.js, Node.js, Express, and MongoDB</li>
+            <li>• Developed responsive UIs and followed agile workflows</li>
+        </ul>
+    </div>
+</div>
+    </div>
+    </div>
+    </div>
+    </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-6 bg-gradient-to-br from-background to-primary/5">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-primary mb-4 animate-on-scroll">Featured Projects</h2>
+                <div class="w-24 h-1 bg-primary mx-auto animate-on-scroll animation-delay-200"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card animate-on-scroll">
+                    <div class="project-image">
+                        <i class="fas fa-shopping-cart text-6xl text-primary/30"></i>
+                    </div>
+                    <div class="project-content p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Quickshop React Website</h3>
+                        <p class="text-primary/70 mb-4">Full-featured product site with auth, cart and Redux-managed global state. Mobile responsive with smooth transitions.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Redux</span>
+                            <span class="tech-tag">Tailwind</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="https://iec-ecommerce-website.vercel.app" class="project-link">
+                                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card animate-on-scroll animation-delay-200">
+                    <div class="project-image">
+                        <i class="fas fa-music text-6xl text-primary/30"></i>
+                    </div>
+                    <div class="project-content p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">React Music Player</h3>
+                        <p class="text-primary/70 mb-4">Sleek music player with dark mode UI and real-time audio progress control with smooth animations.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">JavaScript</span>
+                            <span class="tech-tag">TailwindCSS</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="https://music-player.vercel.app" class="project-link">
+                                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card animate-on-scroll animation-delay-400">
+                    <div class="project-image">
+                        <i class="fab fa-github text-6xl text-primary/30"></i>
+                    </div>
+                    <div class="project-content p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">GitHub Profile Search</h3>
+                        <p class="text-primary/70 mb-4">Search tool to view GitHub user profiles and repos using GitHub REST API with error handling and loading states.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">GitHub API</span>
+                            <span class="tech-tag">CSS</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="#" class="project-link">
+                                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 4 - New Milestone Project -->
+                <div class="project-card animate-on-scroll animation-delay-600">
+                    <div class="project-image">
+                        <i class="fas fa-trophy text-6xl text-primary/30"></i>
+                    </div>
+                    <div class="project-content p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Full Responsive Website</h3>
+                        <p class="text-primary/70 mb-4">Complete responsive website built in React.js with Web3 Forms integration and modern styling. A proud milestone achievement!</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">React.js</span>
+                            <span class="tech-tag">JSX</span>
+                            <span class="tech-tag">CSS</span>
+                            <span class="tech-tag">Web3 Forms</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="https://lnkd.in/dDBu4WSV" class="project-link">
+                                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+                            </a>
+                            <a href="https://lnkd.in/dzr_7bX9" class="project-link">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Project 2 -->
+<div class="project-card animate-on-scroll">
+    <div class="project-image">
+        <i class="fas fa-graduation-cap text-6xl text-primary/30"></i>
+    </div>
+    <div class="project-content p-6">
+        <h3 class="text-xl font-bold text-primary mb-3">LMS Website</h3>
+        <p class="text-primary/70 mb-4">
+            A fully responsive Learning Management System built with React.js. Features include dynamic UI, real-time email integration via Web3 Forms, and seamless deployment on Vercel.
+        </p>
+        <div class="flex flex-wrap gap-2 mb-4">
+            <span class="tech-tag">React.js</span>
+            <span class="tech-tag">JSX</span>
+            <span class="tech-tag">CSS</span>
+            <span class="tech-tag">Web3 Forms</span>
+            <span class="tech-tag">Vercel</span>
+        </div>
+        <div class="flex space-x-3">
+            <a href="https://lnkd.in/dDBu4WSV" class="project-link" target="_blank" rel="noopener">
+                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+            </a>
+            <a href="https://lnkd.in/dzr_7bX9" class="project-link" target="_blank" rel="noopener">
+                <i class="fab fa-github mr-1"></i>Code
+            </a>
+        </div>
+    </div>
+</div>
+
+
+                <!-- Project 5 -->
+                <div class="project-card animate-on-scroll animation-delay-800">
+                    <div class="project-image">
+                        <i class="fas fa-user text-6xl text-primary/30"></i>
+                    </div>
+                    <div class="project-content p-6">
+                        <h3 class="text-xl font-bold text-primary mb-3">Portfolio Website</h3>
+                        <p class="text-primary/70 mb-4">Personal portfolio displaying projects, contact info, and social links. Optimized for all screen sizes.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="tech-tag">React</span>
+                            <span class="tech-tag">Tailwind</span>
+                            <span class="tech-tag">Responsive</span>
+                        </div>
+                        <div class="flex space-x-3">
+                            <a href="https://snobar-portfiolio.vercel.app" class="project-link">
+                                <i class="fas fa-external-link-alt mr-1"></i>Live Demo
+                            </a>
+                            <a href="#" class="project-link">
+                                <i class="fab fa-github mr-1"></i>Code
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+       
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-primary mb-4 animate-on-scroll">Skills & Technologies</h2>
+                <div class="w-24 h-1 bg-primary mx-auto animate-on-scroll animation-delay-200"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="skill-category animate-on-scroll">
+                    <h3 class="text-xl font-bold text-primary mb-6">Languages</h3>
+                    <div class="space-y-3">
+                        <div class="skill-item">HTML</div>
+                        <div class="skill-item">CSS</div>
+                        <div class="skill-item">JavaScript</div>
+                        <div class="skill-item">Python</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category animate-on-scroll animation-delay-200">
+                    <h3 class="text-xl font-bold text-primary mb-6">Frameworks</h3>
+                    <div class="space-y-3">
+                        <div class="skill-item">React.js</div>
+                        <div class="skill-item">Redux Toolkit</div>
+                        <div class="skill-item">Tailwind CSS</div>
+                        <div class="skill-item">Bootstrap</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category animate-on-scroll animation-delay-400">
+                    <h3 class="text-xl font-bold text-primary mb-6">Backend</h3>
+                    <div class="space-y-3">
+                        <div class="skill-item">Node.js</div>
+                        <div class="skill-item">MongoDB</div>
+                        <div class="skill-item">Next.js</div>
+                        <div class="skill-item">Express.js</div>
+                    </div>
+                </div>
+                
+                <div class="skill-category animate-on-scroll animation-delay-600">
+                    <h3 class="text-xl font-bold text-primary mb-6">Tools</h3>
+                    <div class="space-y-3">
+                        <div class="skill-item">Git & GitHub</div>
+                        <div class="skill-item">Vercel</div>
+                        <div class="skill-item">Figma</div>
+                        <div class="skill-item">VS Code</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-gradient-to-br from-primary/5 to-background">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-bold text-primary mb-4 animate-on-scroll">Let's Connect</h2>
+                <div class="w-24 h-1 bg-primary mx-auto animate-on-scroll animation-delay-200"></div>
+                <p class="text-primary/70 mt-6 text-lg animate-on-scroll animation-delay-400">
+                    Ready to bring your ideas to life? Let's discuss your next project!
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="animate-on-scroll">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Get in Touch</h3>
+                    <div class="space-y-4">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <div>
+                                <h4 class="font-semibold text-primary">Email</h4>
+                                <a href="mailto:gullsnobar07@gemail.com" class="text-primary/70 hover:text-primary">gullsnobar07@gemail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone text-primary"></i>
+                            <div>
+                                <h4 class="font-semibold text-primary">Phone</h4>
+                                <a href="tel:+923114167260" class="text-primary/70 hover:text-primary">+92 311 8967260</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin text-primary"></i>
+                            <div>
+                                <h4 class="font-semibold text-primary">LinkedIn</h4>
+                                <a href="https://linkedin.com/in/gullsanobar" class="text-primary/70 hover:text-primary">linkedin.com/in/gullsanobar</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-github text-primary"></i>
+                            <div>
+                                <h4 class="font-semibold text-primary">GitHub</h4>
+                                <a href="https://github.com/gullsnobar" class="text-primary/70 hover:text-primary">github.com/gullsnobar</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="animate-on-scroll animation-delay-300">
+                    <form class="contact-form space-y-6">
+                        <div>
+                            <input type="text" placeholder="Your Name" class="form-input w-full p-4 rounded-2xl border border-primary/20 bg-white/50 backdrop-blur-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        </div>
+                        <div>
+                            <input type="email" placeholder="Your Email" class="form-input w-full p-4 rounded-2xl border border-primary/20 bg-white/50 backdrop-blur-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20">
+                        </div>
+                        <div>
+                            <textarea rows="4" placeholder="Your Message" class="form-input w-full p-4 rounded-2xl border border-primary/20 bg-white/50 backdrop-blur-sm focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full solid-button bg-primary text-background py-4 rounded-2xl font-semibold hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<footer class="footer py-8 px-6">
+    <div class="max-w-6xl mx-auto text-center flex flex-col md:flex-row justify-center items-center gap-6">
+        <!-- Email -->
+        <a href="mailto:gullsnobar07@gemail.com" class="footer-link">
+            <i class="fas fa-envelope mr-2"></i> gullsnobar07@gemail.com
+        </a>
+
+        <!-- Phone -->
+        <a href="tel:+923114167260" class="footer-link">
+            <i class="fas fa-phone mr-2"></i> +92 390 417672
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/in/gullsanobar" target="_blank" rel="noopener" class="footer-link">
+            <i class="fab fa-linkedin mr-2"></i> LinkedIn
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/gullsnobar" target="_blank" rel="noopener" class="footer-link">
+            <i class="fab fa-github mr-2"></i> GitHub
+        </a>
+    </div>
+
+    <!-- Footer Bottom -->
+    <p class="text-center mt-6 text-d7fec8/70 text-sm">
+         © 2025 Gul Snobar. Made with passion ❤️
+    </p>
+</footer>
+
+
+
+
+    <script src="app.js"></script>
+
+<!-- Start of ChatBot (www.chatbot.com) code -->
+<script>
+  window.__ow = window.__ow || {};
+  window.__ow.organizationId = "dbece0c1-c6e6-47ee-a3c9-045bf8031db5";
+  window.__ow.template_id = "f0476319-f568-4de1-b3b0-2ea3e2622a11";
+  window.__ow.integration_name = "manual_settings";
+  window.__ow.product_name = "chatbot";   
+  ;(function(n,t,c){function i(n){return e._h?e._h.apply(null,n):e._q.push(n)}var e={_q:[],_h:null,_v:"2.0",on:function(){i(["on",c.call(arguments)])},once:function(){i(["once",c.call(arguments)])},off:function(){i(["off",c.call(arguments)])},get:function(){if(!e._h)throw new Error("[OpenWidget] You can't use getters before load.");return i(["get",c.call(arguments)])},call:function(){i(["call",c.call(arguments)])},init:function(){var n=t.createElement("script");n.async=!0,n.type="text/javascript",n.src="https://cdn.openwidget.com/openwidget.js",t.head.appendChild(n)}};!n.__ow.asyncInit&&e.init(),n.OpenWidget=n.OpenWidget||e}(window,document,[].slice))
+</script>
+<noscript>You need to <a href="https://www.chatbot.com/help/chat-widget/enable-javascript-in-your-browser/" rel="noopener nofollow">enable JavaScript</a> in order to use the AI chatbot tool powered by <a href="https://www.chatbot.com/" rel="noopener nofollow" target="_blank">ChatBot</a></noscript>
+<!-- End of ChatBot code -->
+
+</body>
+</html>
